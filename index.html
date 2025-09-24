@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerardo | Página Personal</title>
+  <meta name="description" content="Landing minimal de Gerardo. Diseño limpio, glassmorphism y vibra futurista." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#2a2fd6; --bg2:#1e77e7; --glass:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.18); --text:#ffffff; --muted:rgba(255,255,255,.82);
+      --accent:#ffd166; --accent-2:#8ec5ff; --shadow:0 10px 24px rgba(0,0,0,.25);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;
+      /* ligeras bandas para dar profundidad */
+      background-image:
+        radial-gradient(60rem 60rem at 80% -10%, rgba(255,255,255,.14), transparent 60%),
+        radial-gradient(40rem 40rem at 15% 25%, rgba(255,255,255,.09), transparent 60%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      background-attachment: fixed;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1100px;margin:auto;padding:0 clamp(16px,4vw,28px)}
+    .card{
+      background:var(--glass); border:1px solid var(--stroke); border-radius:var(--radius);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow:var(--shadow);
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+      padding:.9rem 1.15rem; border-radius:999px; border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06); color:#fff; font-weight:600; transition:.2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); background: rgba(255,255,255,.10) }
+    .btn.primary{
+      background:#21c45a; border-color:#21c45a; color:#08160d; box-shadow:0 10px 24px rgba(33,196,90,.35);
+    }
+    .btn.primary:hover{ filter:brightness(1.05); transform: translateY(-2px) }
+
+    /* HERO */
+    .hero{ padding: clamp(64px, 9vw, 100px) 0 }
+    .hero .board{ padding: clamp(28px,4vw,40px); }
+    .badge{
+      display:inline-flex; gap:.5rem; padding:.5rem .9rem; border:1px solid var(--stroke);
+      border-radius:999px; font-weight:500; background:rgba(255,255,255,.06)
+    }
+    .title{ font-size: clamp(2.2rem, 5.6vw, 4rem); line-height:1.05; margin:.7rem 0 1rem }
+    .title .accent{ color:var(--accent) }
+    .subtitle{ color:var(--muted); margin:0 0 1.2rem }
+    .cta{ display:flex; gap:12px; flex-wrap:wrap; margin: 1rem 0 1.2rem }
+    .socials{ display:flex; gap:10px }
+    .socials a{
+      width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+      border:1px solid var(--stroke); background:rgba(255,255,255,.06);
+    }
+
+    /* TARJETAS SERVICIOS */
+    .features{ margin-top: 24px; display:grid; gap:18px;
+      grid-template-columns: repeat(4,1fr)
+    }
+    @media (max-width:980px){ .features{ grid-template-columns: repeat(2,1fr) } }
+    @media (max-width:560px){ .features{ grid-template-columns: 1fr } }
+    .feat{ padding:18px; border-radius:16px; border:1px solid var(--stroke);
+      background:rgba(255,255,255,.04)
+    }
+    .feat h3{ margin:0 0 .4rem; font-size:1rem }
+    .feat p{ margin:0; color:var(--muted); font-size:.95rem }
+
+    /* SOBRE MÍ */
+    .about{ padding: clamp(36px, 7vw, 80px) 0 }
+    .about-card{ padding: clamp(26px, 4vw, 42px) }
+    .about-grid{ display:grid; gap:22px; grid-template-columns: 160px 1fr }
+    @media (max-width:780px){ .about-grid{ grid-template-columns:1fr; text-align:center } }
+    .avatar-wrap{ display:grid; place-items:center }
+    .ring{ position:relative; display:inline-grid; place-items:center }
+    .ring::before{
+      content:""; position:absolute; inset:-7px; border-radius:50%;
+      background: conic-gradient(from 140deg, #ffd166, #ff7ab6, #8ec5ff, #ffd166);
+      filter: blur(8px); opacity:.55;
+    }
+    .avatar{
+      width:150px; height:150px; border-radius:50%; object-fit:cover; display:block;
+      border:2px solid rgba(255,255,255,.35); box-shadow: var(--shadow);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.15), transparent 60%);
+    }
+    .about p{ color:var(--muted) }
+    .chips{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px }
+    @media (max-width:780px){ .chips{ justify-content:center } }
+    .chip{ padding:.42rem .7rem; border-radius:999px; border:1px solid var(--stroke);
+      background:rgba(255,255,255,.06); font-size:.92rem }
+
+    /* GALERÍA */
+    .gallery{ padding: clamp(36px, 7vw, 80px) 0 }
+    .grid{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width:980px){ .grid{ grid-template-columns: repeat(2, 1fr) } }
+    @media (max-width:560px){ .grid{ grid-template-columns: 1fr } }
+    .shot{
+      position:relative; overflow:hidden; border-radius:16px; border:1px solid var(--stroke);
+      background:rgba(255,255,255,.04)
+    }
+    .shot img{ width:100%; height:100%; object-fit:cover; display:block; aspect-ratio: 4/3;
+      transform:scale(1.02); transition: transform .35s ease }
+    .shot:hover img{ transform:scale(1.06) }
+
+    /* CTA CONTACTO */
+    .contact{ padding: clamp(36px, 7vw, 80px) 0 }
+    .center{ text-align:center }
+
+    /* Footer */
+    footer{ padding:20px 0; background:rgba(0,0,0,.12); border-top:1px solid var(--stroke) }
+
+    /* Aparecer suavemente */
+    @keyframes rise{ from{ transform: translateY(8px); opacity:0 } to{ transform:none; opacity:1 } }
+    .reveal{ animation: rise .6s ease both }
+    @media (prefers-reduced-motion: reduce){ .reveal{ animation:none } }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="card board reveal">
+        <span class="badge">Bienvenid@ · Proyecto personal</span>
+        <h1 class="title">Hola, soy <span class="accent">Gerardo</span></h1>
+        <p class="subtitle">Construyo ideas con tecnología. Landing minimal, vibra futurista y corazón poético.</p>
+
+        <div class="cta">
+          <!-- Cambia el número a tu formato internacional. Ejemplo MX: 52 + 55 + número -->
+          <a class="btn primary" href="https://wa.me/525579341587?text=Hola%20Gerardo,%20vi%20tu%20p%C3%A1gina%20y%20quiero%20platicar%20contigo.%20"
+             target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+          <a class="btn" href="#about">Ver más</a>
+        </div>
+
+        <div class="socials" aria-label="redes sociales">
+          <a href="https://www.facebook.com/realizartegame" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.tiktok.com/@kable7728" target="_blank" rel="noopener" aria-label="TikTok">t</a>
+        </div>
+
+        <div class="features">
+          <div class="feat"><h3>⚡ Sitios rápidos</h3><p>Landing pages modernas en poco tiempo.</p></div>
+          <div class="feat"><h3>🎨 Diseño limpio</h3><p>Glassmorphism, gradientes, tipografía.</p></div>
+          <div class="feat"><h3>🛠️ Ajustes express</h3><p>Correcciones a sitios existentes.</p></div>
+          <div class="feat"><h3>🤝 Soporte cercano</h3><p>Comunicación clara y entregas puntuales.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="card about-card reveal">
+        <div class="about-grid">
+          <div class="avatar-wrap">
+            <span class="ring">
+              <!-- pon tu foto en /img/avatar.jpg -->
+              <img class="avatar" src="img/avatar.jpg" alt="Foto de Gerardo" />
+            </span>
+          </div>
+          <div>
+            <h2>Sobre mí</h2>
+            <p>Soy Gerardo: mente curiosa, corazón poético y manos en el teclado.
+              Me encanta convertir ideas en interfaces limpias, con buen gusto y una chispa futurista.
+              Construyo rápido, comunico claro y entrego bonito.</p>
+            <div class="chips">
+              <span class="chip">Landing pages</span>
+              <span class="chip">HTML + CSS</span>
+              <span class="chip">Microinteracciones</span>
+              <span class="chip">Soporte cercano</span>
+            </div>
+            <div class="cta" style="margin-top:14px">
+              <a class="btn primary" target="_blank" rel="noopener"
+                 href="https://wa.me/525579341587?text=Hola%20Gerardo,%20vengo%20desde%20tu%20%22Sobre%20m%C3%AD%22.">Hablemos por WhatsApp</a>
+              <a class="btn" href="mailto:realizarte.digital@gmail.com?subject=Contacto%20desde%20tu%20web">Enviar correo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="gallery">
+    <div class="wrap">
+      <h2 class="reveal">Galería</h2>
+      <p class="reveal" style="color:var(--muted);margin:.3rem 0 1.2rem">
+        Un vistazo a lo que hago comúnmente: instalaciones, detalles, mini proyectos y vibes.
+      </p>
+      <div class="grid">
+        <!-- Reemplaza las imágenes por tus fotos -->
+        <a class="shot reveal" href="img/galeria1.jpg" target="_blank" rel="noopener">
+          <img src="img/galeria1.jpg" alt="Proyecto 1" />
+        </a>
+        <a class="shot reveal" href="img/galeria2.jpg" target="_blank" rel="noopener">
+          <img src="img/galeria2.jpg" alt="Proyecto 2" />
+        </a>
+        <a class="shot reveal" href="img/galeria3.jpg" target="_blank" rel="noopener">
+          <img src="img/galeria3.jpg" alt="Proyecto 3" />
+        </a>
+        <a class="shot reveal" href="img/galeria4.jpg" target="_blank" rel="noopener">
+          <img src="img/galeria4.jpg" alt="Proyecto 4" />
+        </a>
+        <a class="shot reveal" href="img/galeria5.jpg" target="_blank" rel="noopener">
+          <img src="img/galeria5.jpg" alt="Proyecto 5" />
+        </a>
+        <a class="shot reveal" href="img/galeria6.jpg" target="_blank" rel="noopener">
+          <img src="img/galeria6.jpg" alt="Proyecto 6" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA CONTACTO -->
+  <section class="contact">
+    <div class="wrap center">
+      <div class="card reveal" style="padding:24px">
+        <h2>¿Creamos algo juntos?</h2>
+        <p style="color:var(--muted);margin:.3rem 0 1.2rem">
+          Dime tu idea y la convertimos en una página moderna, clara y bonita.
+        </p>
+        <div class="cta" style="justify-content:center">
+          <a class="btn primary" target="_blank" rel="noopener"
+             href="https://wa.me/525579341587?text=Hola%20Gerardo,%20me%20gustar%C3%ADa%20cotizar%20una%20landing%20page.">Escríbeme por WhatsApp</a>
+          <a class="btn" href="#galeria">Ver galería</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <small>© 2025 Gerardo — Hecho con cariño y una pizca de futuro.</small>
+      <small><a href="#about">Sobre mí</a> · <a href="#galeria">Galería</a></small>
+    </div>
+  </footer>
+
+</body>
+</html>
+
